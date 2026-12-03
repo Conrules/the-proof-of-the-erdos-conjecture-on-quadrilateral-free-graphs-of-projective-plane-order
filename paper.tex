@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[pdfencoding=auto,hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={The Proof of the Erd\H{o}s Conjecture on Quadrilateral-Free Graphs of Projective-Plane Order},
+  pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+
+\title{The Proof of the Erd\H{o}s Conjecture on Quadrilateral-Free\\
+Graphs of Projective-Plane Order}
+\author{Chengshuo Qiao\textsuperscript{a,1}, Zhijun Lu\textsuperscript{a,1},
+Qirui Ying\textsuperscript{a,1}\\[0.4em]
+{\small\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China}}
+\date{}
+
+\begin{document}
+\maketitle
+\footnotetext[1]{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}
+
+\begin{abstract}
+In 1966, Erd\H{o}s, R\'enyi and S\'os asked whether their construction maximizes the number of edges in a quadrilateral-free graph on \(q^2+q+1\) vertices for every prime power \(q\). In this paper, we solve this problem by proving the upper bound \(\frac{q(q+1)^2}{2}\) for every integer \(q\ge 2\), as announced by F\"uredi in 1983. The construction attains this bound for every prime power. In particular, the exact extremal numbers for \(q=7,9,11,13\) are \(224,450,792,1274\), respectively. In a graph exceeding the bound, every vertex would have degree at most \(q+1\). Let \(S\) be the set of vertices of smaller degree. We show that the rows of the adjacency matrix indexed by vertices of degree \(q+1\), restricted to the columns in \(S\), generate \(\mathbb{Z}^{S}\). This allows us to complete the matrix to the incidence matrix of a projective plane whose polarity has fewer than \(q+1\) absolute points, contradicting Baer's theorem.
+
+\smallskip
+\noindent\emph{Keywords:} Extremal graph theory, quadrilateral-free graph, projective plane, polarity graph
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+\subsection{Preliminaries}
+All graphs in this paper are finite, simple and undirected. A quadrilateral is a cycle of length four, denoted by \(C_4\). A graph is \(C_4\)-free if it contains no quadrilateral as a subgraph. Write \(\ex(n,C_4)\) for the largest number of edges in a \(C_4\)-free graph on \(n\) vertices. For a vertex \(v\) of a graph \(G\), write \(N(v)\) for its set of neighbors and \(d(v)=|N(v)|\). We use the elementary equivalence
+\begin{equation}\label{eq:codegree}
+  G\text{ is }C_4\text{-free}
+  \quad\Longleftrightarrow\quad |N(x)\cap N(y)|\le 1 \text{ whenever }x\ne y.
+\end{equation}
+Indeed, \(x\) and \(y\) and two distinct common neighbors give a four-cycle. Conversely, the opposite vertices of a four-cycle have two common neighbors.
+
+\subsection{Background and main result}
+In 1962, Erd\H{o}s and R\'enyi used finite projective planes to construct graphs of diameter two~\cite{erdos-renyi}. In 1966, Erd\H{o}s, R\'enyi and S\'os observed that these graphs contain no quadrilateral and asked whether their construction maximizes the edge count at the orders \(q^2+q+1\), with \(q\) a prime power~\cite{erdos-renyi-sos}. Brown independently gave the construction for odd primes~\cite{brown}. In 1976, Erd\H{o}s restated the question as an exact conjecture on \(\ex(q^2+q+1,C_4)\)~\cite{erdos}.
+
+In 1983, F\"uredi proved the upper bound for even integers \(q\) and announced in a note added in proof that it holds for all \(q\)~\cite{furedi1983}. His later paper gives a proof for \(q>13\) and records the known small cases~\cite{furedi1996}. Xu, Dong and Xu list \(7,9,11,13\) as the four prime powers excluded from the available edge-bound theorems~\cite{xu-dong-xu}. Here we give a proof covering every integer \(q\ge 2\).
+
+\begin{theorem}\label{thm:main}
+For each integer \(q\ge 2\),
+\[
+  \ex(q^2+q+1,C_4) \le \frac{q(q+1)^2}{2}.
+\]
+Equality holds whenever \(q\) is a prime power.
+\end{theorem}
+
+For \(q=7,9,11,13\), the theorem gives \(224,450,792\) and \(1274\) edges on \(57,91,133\) and \(183\) vertices, respectively. It determines the extremal number at these four orders. The classification of the graphs that attain it is a separate question.
+
+\section{The Method of the Proof}
+Fix an integer \(q\ge 2\) and put \(k=q+1\), \(n=qk+1\) and \(m_q=\frac{qk^2}{2}\). Since \(qk\) is even, \(m_q\) is an integer. Suppose that a \(C_4\)-free graph on \(n\) vertices has \(m_q+j\) edges for some integer \(j\ge 1\). We first show that all its degrees are at most \(k\). The sum of the differences \(k-d(v)\) is then \(k-2j\). Consequently, at most \(k-2\) vertices have degree smaller than \(k\).
+
+Let \(H\) be the set of vertices of degree \(k\), and let \(S\) consist of the remaining vertices. Equation~\eqref{eq:codegree} bounds every intersection of two distinct neighborhoods from above. In Section~\ref{sec:intersections} we show that for two vertices of \(H\) this intersection always has size one. Thus the rows at vertices of \(H\) already have the intersections required of lines of a projective plane. To obtain the remaining intersections we shall modify only the entries of the adjacency matrix with both indices in \(S\).
+
+The arithmetic step in Section~\ref{sec:completion} is to prove that for every nonempty subset \(T\subseteq S\), some vertex in \(H\) has exactly one neighbor in \(T\). This implies that the rows indexed by \(H\), restricted to the columns in \(S\), generate \(\mathbb Z^{S}\). With this property we can complete the adjacency matrix to a symmetric zero--one incidence matrix whose distinct rows meet in exactly one position. Its diagonal ones can occur only at vertices of \(S\), so there are at most \(k-2\) of them. In Section~\ref{sec:absolute}, we prove Baer's bound~\cite{baer}, which requires at least \(k\) such ones. This contradiction proves the upper bound. Section~\ref{sec:construction} gives the construction attaining it.
+
+\section{A Bound on the Maximum Degree and Two Matrix Identities}\label{sec:max-degree}
+Continue to assume that \(G\) is \(C_4\)-free, has \(n\) vertices and has \(m_q+j\) edges with \(j\ge 1\).
+
+\begin{lemma}
+Every vertex of \(G\) has degree at most \(k\).
+\end{lemma}
+
+\begin{proof}
+We adapt the pair count in F\"uredi's maximum-degree argument~\cite{furedi1983}. Suppose that \(d(x)=q+c\ge q+2\). Then \(2\le c\le q^2\), since \(d(x)\le n-1\). Put \(F=V(G)\setminus N(x)\) and \(b_y=|N(y)\cap F|\) for each \(y\ne x\). The vertices \(x\) and \(y\) share at most one neighbor, so \(b_y\ge d(y)-1\). Summing gives
+\[
+  \sum_{y\ne x} b_y
+  \ge 2(m_q+j)-d(x)-(n-1)
+  \ge q(n-1)-q-c+2 .
+\]
+Every unordered pair of distinct vertices of \(F\) belongs to at most one set \(N(y)\cap F\). For each integer \(b\ge 0\) we have
+\[
+  \binom{b}{2}-\binom{q}{2}-(q-1)(b-q)
+  =\frac{(b-q)(b-q+1)}{2}\ge 0.
+\]
+Since \(|F|=q^2+1-c\), these inequalities give
+\[
+\begin{aligned}
+ \binom{q^2+1-c}{2} &\ge \sum_{y\ne x}\binom{b_y}{2}\\
+                   &\ge (n-1)\binom{q}{2}-(q-1)(q+c-2).
+\end{aligned}
+\]
+Equivalently,
+\[
+ P(c):=(q^2+1-c)(q^2-c)-(n-1)q(q-1)+2(q-1)(q+c-2)\ge 0 .
+\]
+The polynomial \(P\) is convex in \(c\), with
+\[
+  P(2)=-2(q-1), \qquad P(q^2)=-(q-1)\bigl(q(q-2)(q+1)+4\bigr).
+\]
+Both values are negative for \(q\ge 2\), so convexity gives \(P(c)<0\) throughout the allowed interval. Thus \(d(x)\le k\) for every vertex \(x\).
+\end{proof}
+
+Let \(A\) be the adjacency matrix, \(\mathbf 1\) the all-ones column vector, \(I\) the identity, and \(J=\mathbf 1\mathbf 1^\top\). We call \(k-d(v)\) the deficit of \(v\). Define the nonnegative integer vector \(r=k\mathbf 1-A\mathbf 1\) and set
+\[
+  R=\mathbf 1^\top r=nk-2(m_q+j)=k-2j,\qquad
+  S=\{v:r_v>0\},\qquad H=V(G)\setminus S.
+\]
+Write \(s=|S|\) and \(\varepsilon=R-s=\sum_{v\in S}(r_v-1)\). In particular,
+\begin{equation}\label{eq:deficit}
+  s\le R\le k-2,\qquad s+\varepsilon=k-2j.
+\end{equation}
+The matrix
+\[
+  B=J+qI-\diag(r)-A^2
+\]
+is symmetric with zero diagonal. For distinct vertices \(x,y\), its entry \(B_{xy}\) equals one exactly when \(x\) and \(y\) have no common neighbor, and equals zero otherwise. Since \(n+q=k^2\) and \(A^2\mathbf 1=k(k\mathbf 1-r)-Ar\), we have
+\begin{equation}\label{eq:rows}
+  B\mathbf 1=qr+Ar.
+\end{equation}
+With \([A,B]=AB-BA\), direct multiplication gives
+\begin{equation}\label{eq:commutator}
+  [A,B]_{xy}=(1-A_{xy})(r_y-r_x).
+\end{equation}
+Indeed, \([A,J]_{xy}=d(x)-d(y)=r_y-r_x\), and \([A,\diag(r)]_{xy}=A_{xy}(r_y-r_x)\).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (x) at (0,1.5);
+  \coordinate (y) at (-1.9,0.75);
+  \coordinate (w) at (1.9,0.75);
+  \coordinate (p) at (0,0);
+  \draw (y) -- (x) (p) -- (w);
+  \draw[dashed] (x) -- (w) (y) -- (p);
+  \foreach \point in {x,y,w,p} {\fill (\point) circle (1.5pt);}
+  \node[above] at (x) {\(x\)};
+  \node[left] at (y) {\(y\)};
+  \node[right] at (w) {\(w\)};
+  \node[below] at (p) {\(p_y\)};
+\end{tikzpicture}
+\caption{For \(y\in Y_x\) and \(B_{xw}=1\), the term \(A_{yx}B_{xw}\) forces \(B_{yp_y}A_{p_yw}=1\). A solid segment denotes an edge of \(G\). A dashed segment joins vertices having no common neighbor in \(G\), regardless of whether they are adjacent.}
+\label{fig:matrix-terms}
+\end{figure}
+
+\section{Intersections of Neighborhoods of Vertices of Degree \texorpdfstring{\(k\)}{k}}\label{sec:intersections}
+For index sets \(X,Y\), write \(B[X,Y]\) for the submatrix with rows in \(X\) and columns in \(Y\). We use the same notation for other matrices.
+
+\begin{lemma}\label{lem:full}
+Any two distinct vertices in \(H\) have a common neighbor in \(G\). Equivalently,
+\begin{equation}\label{eq:full-intersections}
+  B[H,H]=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(X\) be the set of vertices \(x\in H\) with \(B_{xw}=1\) for at least one \(w\in H\). Suppose \(X\) is nonempty. For \(x\in X\) put \(a_x=|N(x)\cap S|\). Every \(y\in N(x)\cap H\) has a neighbor in \(S\). If \(N(y)\cap S\) were empty, equation~\eqref{eq:rows} would give a zero row of \(B\) at \(y\). Choose \(w\in H\) with \(B_{xw}=1\). Then \((BA)_{yw}=0\) and \((AB)_{yw}\ge A_{yx}B_{xw}=1\), contradicting~\eqref{eq:commutator} because \(y,w\in H\).
+
+The \(k-a_x\) nonempty sets \(N(y)\cap S\), for \(y\in N(x)\cap H\), are pairwise disjoint. Indeed, any point in two such sets would have two common neighbors with \(x\). It follows that \(a_x\ge k-s\). Their union consists of at least \(k-a_x\) points of \(S\) that share a neighbor with \(x\). Thus at most \(s-(k-a_x)\) of the entries in row \(x\) of \(B[H,S]\) are one. By~\eqref{eq:rows} the row sum in the full matrix \(B\) is \((Ar)_x\ge a_x\). Subtracting the contribution from \(S\) shows that every vertex in \(X\) has at least \(k-s\ge 2\) neighbors in the graph on \(H\) with adjacency matrix \(B[H,H]\).
+
+Fix \(x\in X\) and let \(Y_x\) consist of those \(y\in N(x)\cap H\) for which \(N(y)\cap S\) is a singleton and its unique element has deficit 1. Among the \(k-a_x\) nonempty disjoint sets just considered, at most \(s-(k-a_x)\) have size at least two, because each such set uses an extra point of \(S\). At most \(\varepsilon\) singleton sets contain a vertex of deficit at least two. By~\eqref{eq:deficit} this gives
+\begin{equation}\label{eq:count}
+  |Y_x|\ge 2(k-a_x)-s-\varepsilon=k+2j-2a_x.
+\end{equation}
+Each \(y\in Y_x\) has \((Ar)_y=1\), so by~\eqref{eq:rows} its row in \(B\) has a unique one, in some column \(p_y\). The vertex \(p_y\) lies in \(S\), since a one in \(B[y,H]\) would put \(y\) in \(X\) and force its row sum to be at least two. For any \(w\in H\) with \(B_{xw}=1\), equation~\eqref{eq:commutator} gives
+\[
+  1\le (AB)_{yw}=(BA)_{yw}=A_{p_yw}.
+\]
+Figure~\ref{fig:matrix-terms} shows the two terms in the matrix products. There are at least two distinct such \(w\). They can have at most one common neighbor in \(G\), so all \(p_y\) for \(y\in Y_x\) coincide whenever \(Y_x\) is nonempty. Denote this common vertex by \(p\). Then \(p\notin N(x)\), because \(p\) is adjacent to each such \(w\) and \(B_{xw}=1\) forbids a common neighbor of \(x\) and \(w\).
+
+The contribution of the vertices in \(Y_x\) to \((AB)_{xp}\) is \(|Y_x|\). Using~\eqref{eq:commutator} with \(r_x=0\) and \(A_{xp}=0\), and bounding \((BA)_{xp}\) by the row sum of \(B\) at \(x\), we obtain
+\begin{equation}\label{eq:count-upper}
+ |Y_x|\le (AB)_{xp}=(BA)_{xp}+r_p\le (Ar)_x+r_p\le a_x+1+\varepsilon .
+\end{equation}
+The last inequality uses the disjoint subsets \(N(x)\cap S\) and \(\{p\}\) of \(S\). Their combined excess above a deficit of one per point is at most \(\varepsilon\). The bound \(|Y_x|\le a_x+1+\varepsilon\) also holds when \(Y_x\) is empty. Equations~\eqref{eq:count} and~\eqref{eq:count-upper} give, for every \(x\in X\),
+\begin{equation}\label{eq:ax}
+ 3a_x\ge k+2j-1-\varepsilon.
+\end{equation}
+Choose two distinct \(w,z\in H\) with \(B_{xw}=B_{xz}=1\). All three vertices \(x,w,z\) belong to \(X\). The subsets \(N(w)\cap S\) and \(N(z)\cap S\) are each disjoint from \(N(x)\cap S\), and they intersect one another in at most one point. Consequently
+\[
+ a_x+a_w+a_z\le s+1=k-2j-\varepsilon+1.
+\]
+On the other hand, summing~\eqref{eq:ax} for \(x,w,z\) gives \(a_x+a_w+a_z\ge k+2j-1-\varepsilon\). The two inequalities would imply \(4j\le 2\). This contradicts \(j\ge 1\) and establishes~\eqref{eq:full-intersections}.
+\end{proof}
+
+\input{sections/completion-absolute}
+\input{sections/construction-references}
+\end{document}
+

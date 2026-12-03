@@ -1,0 +1,109 @@
+\section{The Construction Attaining the Bound}\label{sec:construction}
+
+For prime powers we give the finite-plane construction~\cite{erdos-renyi,erdos-renyi-sos,brown} in coordinates.
+The count below also identifies the points whose degrees are one smaller than the maximum.
+
+Let \(q\) be a prime power and let \(\mathbb{F}_q\) be the field of order \(q\). Use the one-dimensional subspaces
+of \(\mathbb{F}_q^3\) as vertices, writing \([x_0:x_1:x_2]\) for the point represented by a nonzero vector \(x\). There
+are \(\frac{q^3-1}{q-1}=n\) such points.
+
+For odd \(q\), use the symmetric bilinear form
+\[
+ \beta(x,y)=x_0y_2+x_2y_0-2x_1y_1.
+\]
+For even \(q\), use
+\[
+ \beta(x,y)=x_0y_0+x_1y_2+x_2y_1.
+\]
+In each case testing against the three coordinate vectors shows that \(\beta(x,y)=0\) for all \(y\) implies
+\(x=0\). Thus the form is nondegenerate. Join distinct projective points \([x]\) and \([y]\) when
+\(\beta(x,y)=0\). This condition is independent of the nonzero representatives, and symmetry makes
+the graph undirected.
+
+For every nonzero \(x\), the equation \(\beta(x,y)=0\) defines a two-dimensional subspace in the
+variable \(y\), with \(k\) projective points. Distinct projective points \([x]\) have distinct kernels, since
+two nonzero linear forms with the same kernel are scalar multiples and nondegeneracy identifies
+their representing vectors up to the same scalar. The kernels for two distinct points therefore
+meet in a one-dimensional subspace. The two graph vertices have at most one common neighbor,
+so the graph is \(C_4\)-free.
+
+In odd characteristic the absolute-point equation \(\beta(x,x)=0\) is \(x_0x_2=x_1^2\). Its projective
+solutions are the \(q\) points \([1:t:t^2]\) with \(t\in\mathbb{F}_q\) and the point \([0:0:1]\). In characteristic two
+the equation is \(x_0^2=0\), whose solutions form the line \(x_0=0\) with \(q+1\) points. Thus exactly \(k\)
+points have degree \(k-1\), since they lie in their own kernel and self-edges are omitted. All other
+points have degree \(k\). The graph has
+\[
+ \frac{nk-k}{2}=\frac{q(q+1)^2}{2}
+\]
+edges, proving the equality in Theorem~\ref{thm:main}.
+
+For \(q=2\) the three nonzero elements \(u_1,u_2,u_3\) of \(\mathbb{F}_2^2\) give the labels in Figure~\ref{fig:polarity-two}.
+Write \(a_i=[(0,u_i)]\), \(b_i=[(1,u_i)]\) and \(z=[1:0:0]\). Then \(z\) is adjacent to the three \(a_i\), and \(a_i\) is
+adjacent to \(b_i\). For distinct nonzero \(u_i,u_j\) the determinant of the matrix with rows \(u_i,u_j\) is \(1\)
+in \(\mathbb{F}_2\). Thus \(\beta((1,u_i),(1,u_j))=1+1=0\), and the \(b_i\) form a triangle. The nine edges just
+described exhaust the edge count.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \coordinate (b1) at (0,2.8);
+  \coordinate (b2) at (-1.95,0);
+  \coordinate (b3) at (1.95,0);
+  \coordinate (z) at (0,0.96);
+  \coordinate (a1) at (0,1.88);
+  \coordinate (a2) at (-0.975,0.48);
+  \coordinate (a3) at (0.975,0.48);
+  \draw (b1)--(b2)--(b3)--cycle;
+  \draw (z)--(a1)--(b1) (z)--(a2)--(b2) (z)--(a3)--(b3);
+  \fill (b1) circle (2.8pt) node[above=3pt] {\(b_1\)};
+  \fill (b2) circle (2.8pt) node[left=4pt] {\(b_2\)};
+  \fill (b3) circle (2.8pt) node[right=4pt] {\(b_3\)};
+  \fill (z) circle (2.8pt) node[above right=3pt] {\(z\)};
+  \draw[fill=white] (a1) circle (2.8pt) node[left=4pt] {\(a_1\)};
+  \draw[fill=white] (a2) circle (2.8pt) node[below right=2pt] {\(a_2\)};
+  \draw[fill=white] (a3) circle (2.8pt) node[below left=2pt] {\(a_3\)};
+\end{tikzpicture}
+\caption{The polarity graph for \(q=2\). The three open vertices represent absolute points. Each has degree two,
+and each of the four filled vertices has degree three.}
+\label{fig:polarity-two}
+\end{figure}
+
+\section*{Acknowledgement}
+This research was supported in part by the Youth Student Fundamental Research Funds of
+Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+We used ChatGPT to assist with the exploration of some proof strategies and calculations
+and with auxiliary tasks, including improving the organization and clarity of the manuscript
+and addressing some possible inconsistencies or gaps.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{baer}
+R.~Baer, Polarities in finite projective planes,
+\emph{Bull. Amer. Math. Soc.} \textbf{52} (1946), 77--93.
+\bibitem{brown}
+W.~G.~Brown, On graphs that do not contain a Thomsen graph,
+\emph{Canad. Math. Bull.} \textbf{9} (1966), 281--285.
+\bibitem{erdos}
+P.~Erd\H{o}s, Problems and results in combinatorial analysis,
+\emph{Colloquio Internazionale sulle Teorie Combinatorie} (Rome, 1973), Tomo II,
+\emph{Atti dei Convegni Lincei} \textbf{17} (1976), 3--17.
+\bibitem{erdos-renyi}
+P.~Erd\H{o}s and A.~R\'enyi, Egy gr\'afelm\'eleti probl\'em\'ar\'ol,
+\emph{Publ. Math. Inst. Hungar. Acad. Sci.} \textbf{7} (1962), 623--641.
+\bibitem{erdos-renyi-sos}
+P.~Erd\H{o}s, A.~R\'enyi and V.~T.~S\'os, On a problem of graph theory,
+\emph{Studia Sci. Math. Hungar.} \textbf{1} (1966), 215--235.
+\bibitem{furedi1983}
+Z.~F\"uredi, Graphs without quadrilaterals,
+\emph{J. Combin. Theory Ser. B} \textbf{34} (1983), 187--190.
+\bibitem{furedi1996}
+Z.~F\"uredi, On the number of edges of quadrilateral-free graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{68} (1996), 1--6.
+\bibitem{xu-dong-xu}
+S.~Xu, F.~Dong and K.~Xu, A Tur\'an-type extremal problem for the number of spanning trees in
+\(C_4\)-free graphs, \href{https://arxiv.org/abs/2609.34616}{arXiv:2609.34616} (2026).
+\end{thebibliography}
+
